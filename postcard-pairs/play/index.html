@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Pairs · Daily Express</title>
+<meta name="description" content="A friend shared their Daily Express time from Postcard Pairs, a relaxing tile matching puzzle with a travel postcard album.">
+<style>
+ @font-face{font-family:Bebas;src:url(../fonts/BebasNeue-Regular.ttf)}
+ @font-face{font-family:Jost;src:url(../fonts/Jost-Medium.ttf);font-weight:500}
+ @font-face{font-family:Jost;src:url(../fonts/Jost-SemiBold.ttf);font-weight:600}
+ body{margin:0;background:#F1E3C9;color:#264653;font:500 18px/1.55 Jost,system-ui,sans-serif}
+ .card{max-width:560px;margin:28px auto;background:#FFF8EA;border:2px solid #E4CFAE;border-radius:22px;padding:28px 24px 30px;box-shadow:0 6px 0 #C9A57A}
+ .top{display:flex;align-items:center;gap:16px}
+ .top img{width:84px;height:84px;border-radius:20px}
+ h1{font:400 44px/1 Bebas,Impact,sans-serif;letter-spacing:1px;margin:0}
+ .sub{color:#7A6E5D;margin:2px 0 0}
+ h2{font:400 30px/1.1 Bebas,Impact,sans-serif;letter-spacing:1px;margin:26px 0 8px}
+ ol{padding-left:24px;margin:8px 0}
+ li{margin:10px 0}
+ a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:16px;padding:14px 16px;margin:14px 0 0}
+ .primary{background:#C8553D;color:#FFF8EA;box-shadow:0 5px 0 #8E3B2A}
+ .secondary{background:#FFF8EA;color:#264653;border:2px solid #E4CFAE;box-shadow:0 5px 0 #C9A57A}
+ .note{color:#7A6E5D;font-size:15px;margin-top:18px}
+ [data-mode]{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="top"><img src="icon.png" alt="Postcard Pairs icon"><div><h1>Postcard Pairs</h1><p class="sub">Daily Express · one timed board a day</p></div></div>
+ <p>A friend sent you their Daily Express time. Everyone plays the same board each day: easy on Monday, hardest on Saturday, and a big one on Sunday. Can you beat their time?</p>
+ <p>Postcard Pairs is a relaxing tile matching puzzle. Clear boards around the world and collect a postcard from every city. The Daily Express opens once you've finished your first country.</p>
+
+ <!-- While the game is in closed testing. After launch, set MODE below to "store". -->
+ <div data-mode="test">
+  <h2>Join the test</h2>
+  <p>The game is in an early test on Google Play (Android, United States). It takes a minute:</p>
+  <ol>
+   <li>Join the tester group with the Google account you use on your phone.</li>
+   <li>Open the test link and tap <b>Become a tester</b>.</li>
+   <li>Install Postcard Pairs from Google Play. It can take a few minutes to show up after step 2.</li>
+  </ol>
+  <a class="btn primary" href="https://groups.google.com/g/postcardpairsbetatesters">1 · Join the tester group</a>
+  <a class="btn secondary" href="https://play.google.com/apps/testing/com.cryptok.postcardpairs">2 · Become a tester</a>
+  <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.cryptok.postcardpairs">3 · Get it on Google Play</a>
+ </div>
+
+ <div data-mode="store">
+  <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.cryptok.postcardpairs&amp;utm_source=daily_express&amp;utm_medium=share">Get it on Google Play</a>
+ </div>
+
+ <p class="note">Free, with optional ads. <a href="../privacy/">Privacy policy</a></p>
+</div>
+<script>
+ var MODE = "test"; // "test" during closed testing, "store" after launch
+ var el = document.querySelector('[data-mode="' + MODE + '"]');
+ if (el) el.style.display = "block";
+</script>
+<noscript><style>[data-mode="test"]{display:block}</style></noscript>
+</body>
+</html>
