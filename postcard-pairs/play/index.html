@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Postcard Pairs · Daily Express</title>
-<meta name="description" content="A friend shared their Daily Express time from Postcard Pairs, a relaxing tile matching puzzle with a travel postcard album.">
+<title>Postcard Pairs</title>
+<meta name="description" content="Join a friend in Postcard Pairs, a relaxing tile matching puzzle with a travel postcard album.">
 <style>
  @font-face{font-family:Bebas;src:url(../fonts/BebasNeue-Regular.ttf)}
  @font-face{font-family:Jost;src:url(../fonts/Jost-Medium.ttf);font-weight:500}
@@ -23,13 +23,18 @@
  .secondary{background:#FFF8EA;color:#264653;border:2px solid #E4CFAE;box-shadow:0 5px 0 #C9A57A}
  .note{color:#7A6E5D;font-size:15px;margin-top:18px}
  [data-mode]{display:none}
+ [data-from="postcard"]{display:none}
+ .from-postcard [data-from="postcard"]{display:inline}
+ .from-postcard p[data-from="postcard"]{display:block}
+ .from-postcard [data-from="express"]{display:none}
 </style>
 </head>
 <body>
 <div class="card">
- <div class="top"><img src="icon.png" alt="Postcard Pairs icon"><div><h1>Postcard Pairs</h1><p class="sub">Daily Express · one timed board a day</p></div></div>
- <p>A friend sent you their Daily Express time. Everyone plays the same board each day: easy on Monday, hardest on Saturday, and a big one on Sunday. Can you beat their time?</p>
- <p>Postcard Pairs is a relaxing tile matching puzzle. Clear boards around the world and collect a postcard from every city. The Daily Express opens once you've finished your first country.</p>
+ <div class="top"><img src="icon.png" alt="Postcard Pairs icon"><div><h1>Postcard Pairs</h1><p class="sub"><span data-from="express">Daily Express · one timed board a day</span><span data-from="postcard">A travel postcard puzzle</span></p></div></div>
+ <p data-from="postcard">A friend sent you a postcard from their trip. They earned it by clearing that city's boards. Want to start a trip of your own?</p>
+ <p data-from="express">A friend sent you their Daily Express time. Everyone plays the same board each day: easy on Monday, hardest on Saturday, and a big one on Sunday. Can you beat their time?</p>
+ <p>Postcard Pairs is a relaxing tile matching puzzle. Clear boards around the world and collect a postcard from every city.<span data-from="express"> The Daily Express opens once you've finished your first country.</span></p>
 
  <!-- While the game is in closed testing. After launch, set MODE below to "store". -->
  <div data-mode="test">
@@ -46,13 +51,19 @@
  </div>
 
  <div data-mode="store">
-  <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.cryptok.postcardpairs&amp;utm_source=daily_express&amp;utm_medium=share">Get it on Google Play</a>
+  <a class="btn primary" id="store" href="https://play.google.com/store/apps/details?id=com.cryptok.postcardpairs&amp;utm_source=daily_express&amp;utm_medium=share">Get it on Google Play</a>
  </div>
 
  <p class="note">Free, with optional ads. <a href="../privacy/">Privacy policy</a></p>
 </div>
 <script>
  var MODE = "test"; // "test" during closed testing, "store" after launch
+ // The game's postcard links end in ?from=postcard; Daily Express links have nothing after the address.
+ if (/[?&]from=postcard(&|$)/.test(location.search)) {
+  document.documentElement.className = "from-postcard";
+  var store = document.getElementById("store");
+  store.href = store.href.replace("utm_source=daily_express", "utm_source=postcard");
+ }
  var el = document.querySelector('[data-mode="' + MODE + '"]');
  if (el) el.style.display = "block";
 </script>
